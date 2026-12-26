@@ -1,0 +1,12 @@
+export const T = {
+  en: { order: 'Order slip', cod: 'Cash on delivery', pick: 'Add a product', pickPh: 'Choose a product', total: 'Pay on delivery', plus: 'Delivery charge, if any, is told to you on the call before we send it.',
+    name: 'Your name', phone: 'Mobile number', pin: 'PIN code', addr: 'Full address', addrHint: 'House, village or street, taluk, district', send: 'Place COD order', hold: 'No payment now. We call you to confirm first.',
+    empty: 'Nothing on the slip yet.', eItems: 'Add at least one product.', eName: 'Enter your name.', ePhone: 'Enter a 10-digit mobile number.', ePin: 'Enter a 6-digit PIN code.', eAddr: 'Enter your full address so the parcel can reach you.',
+    wa: 'WhatsApp has your order filled in. Press send there to finish.', waBtn: 'Open WhatsApp again', sending: 'Sending…', fail: 'We could not send it from here. Your details are safe: send them on WhatsApp instead.', failBtn: 'Send on WhatsApp',
+    call: 'Call', whatsapp: 'WhatsApp', orderBtn: 'Order', cta: 'Order this', use: 'How to use it', faq: 'Common questions', ask: 'Ask on WhatsApp', get: 'What it does', facts: 'On the label', care: 'Before you use it', less: 'One less', more: 'One more', photos: ['Wet the coat and work up a lather', 'One 75 g soap from the pack of five'], noscript: 'To order, call' },
+  hi: { order: 'ऑर्डर पर्ची', cod: 'कैश ऑन डिलीवरी', pick: 'प्रोडक्ट जोड़ें', pickPh: 'प्रोडक्ट चुनें', total: 'डिलीवरी पर भुगतान', plus: 'डिलीवरी चार्ज होगा तो भेजने से पहले फ़ोन पर बताया जाएगा।',
+    name: 'आपका नाम', phone: 'मोबाइल नंबर', pin: 'पिन कोड', addr: 'पूरा पता', addrHint: 'घर, गाँव या गली, तालुका, ज़िला', send: 'COD ऑर्डर करें', hold: 'अभी कोई पैसा नहीं। पहले हम फ़ोन करके पक्का करेंगे।',
+    empty: 'पर्ची अभी खाली है।', eItems: 'कम से कम एक प्रोडक्ट जोड़ें।', eName: 'अपना नाम लिखें।', ePhone: '10 अंकों का मोबाइल नंबर लिखें।', ePin: '6 अंकों का पिन कोड लिखें।', eAddr: 'पूरा पता लिखें ताकि पार्सल पहुँच सके।',
+    wa: 'WhatsApp में आपका ऑर्डर भर दिया गया है। पूरा करने के लिए वहाँ सेंड दबाएँ।', waBtn: 'WhatsApp फिर खोलें', sending: 'भेज रहे हैं…', fail: 'यहाँ से नहीं भेज पाए। वही जानकारी WhatsApp पर भेज दें।', failBtn: 'WhatsApp पर भेजें',
+    call: 'कॉल करें', whatsapp: 'WhatsApp', orderBtn: 'ऑर्डर', cta: 'ऑर्डर करें', use: 'इस्तेमाल कैसे करें', faq: 'आम सवाल', ask: 'WhatsApp पर पूछें', get: 'यह साबुन क्यों', facts: 'लेबल पर', care: 'इस्तेमाल से पहले', less: 'एक कम', more: 'एक और', photos: ['बाल गीले करें और झाग बनाएँ', 'पाँच के पैक में से 75 ग्राम का एक साबुन'], noscript: 'ऑर्डर के लिए कॉल करें' },
+};

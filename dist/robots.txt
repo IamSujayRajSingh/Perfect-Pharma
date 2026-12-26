@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://perfectpharmastore.in/sitemap.xml
