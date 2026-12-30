@@ -46,7 +46,10 @@ a { color: inherit; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 420px); gap: 36px; padding-block: 48px; align-items: stretch; }
 .hero .copy { display: flex; flex-direction: column; gap: 22px; justify-content: center; }
 .hero .copy p { font-size: 20px; }
-.hero .cow { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 60% 50%; border-radius: 8px; }
+.gains { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.gains li { font-size: 16px; line-height: 1.3; }
+.gains b { display: block; color: var(--go); font-size: 30px; font-weight: 750; font-stretch: 85%; line-height: 1.1; }
+.hero .cow { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 100% 50%; border-radius: 8px; }
 .hero.product .shot { border-radius: 8px; overflow: hidden; background: #f1f1f7; align-self: start; }
 .hero.product .wrap { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 420px); }
 .shot img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
@@ -151,6 +154,20 @@ details { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; padding-block: 16px; font-weight: 650; font-size: 20px; color: var(--ink); }
 details p { padding-bottom: 18px; }
 
+/* worries answered, and who should buy */
+.worry dl { margin: 0; }
+.worry dl div { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.worry dl div:first-child { padding-top: 0; }
+.worry dt { font-size: 21px; color: var(--ink); line-height: 1.25; margin-bottom: 4px; }
+.band.first, .fits { padding-top: 0; }
+.steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fit { border-top: 4px solid var(--leaf); padding-top: 20px; }
+.fit.no { border-color: var(--red); }
+.fit h2 { font-size: 30px; }
+.fit ul { margin: 16px 0 0; padding-inline-start: 22px; display: grid; gap: 10px; }
+.fit li::marker { color: var(--leaf); }
+.fit.no li::marker { color: var(--red); }
+
 /* product page */
 .points { display: grid; gap: 24px; margin-top: 26px; }
 .points p { margin-top: 4px; }
@@ -187,6 +204,7 @@ footer li a { display: inline-block; padding-block: 6px; }
   .hero .slip { grid-column: 2; grid-row: 1 / 3; }
   .hero .wrap { grid-template-rows: auto 1fr; }
   .need { grid-template-columns: minmax(0, 1fr); }
+  .steps.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .shop { grid-template-columns: minmax(0, 1fr); }
@@ -202,7 +220,7 @@ footer li a { display: inline-block; padding-block: 6px; }
   .hero.product .shot { order: -1; max-width: none; width: 100%; }
   .hero.product .shot img { aspect-ratio: 4 / 3; object-fit: contain; }
   .hero.product .shot img.wide { object-fit: cover; transform: none; }
-  .steps, .ask .wrap, .split, footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .steps, .steps.four, .ask .wrap, .split, footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .item { grid-template-columns: 104px minmax(0, 1fr); gap: 8px 16px; align-items: start; }
   .item .pic { grid-row: 1 / 3; }
   .buy { grid-column: 2; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
