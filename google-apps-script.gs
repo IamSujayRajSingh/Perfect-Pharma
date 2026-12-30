@@ -2,7 +2,7 @@
 // 1. In the shop's Google account create a Sheet, then Extensions > Apps Script. Paste this file.
 // 2. Set NOTIFY below. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
 // 3. Copy the web app URL into "formEndpoint" in config.json and run: node build.mjs
-const NOTIFY = 'bahubaliainapure16@gmail.com';
+const NOTIFY = 'support@perfectpharma.in';
 const COLS = ['type', 'name', 'phone', 'pin', 'address', 'items', 'total', 'about', 'message', 'page', 'source'];
 
 function doPost(e) {
