@@ -199,7 +199,7 @@ footer li a { display: inline-block; padding-block: 6px; }
   .hero .wrap, .hero.product .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
   .hero .copy { grid-column: 1; grid-row: 1; justify-content: start; }
   .hero .cow, .hero.product .shot { grid-column: 1; grid-row: 2; }
-  .hero .cow { height: 340px; min-height: 0; }
+  .hero .cow { height: 340px; min-height: 0; object-position: 50% 0; }
   .hero.product .shot { max-width: 300px; }
   .hero .slip { grid-column: 2; grid-row: 1 / 3; }
   .hero .wrap { grid-template-rows: auto 1fr; }

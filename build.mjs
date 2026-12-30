@@ -13,6 +13,8 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 cpSync(join(here, 'src/assets'), join(dist, 'assets'), { recursive: true });
 
+// Cloudflare serves pages without .html, so the public addresses leave it out.
+const pageUrl = path => `${cfg.siteUrl}/${path === 'index.html' ? '' : path.replace(/\.html$/, '')}`;
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const inr = n => '₹' + n.toLocaleString('en-IN');
 const tel = `tel:+91${cfg.phone}`;
@@ -74,7 +76,7 @@ const askBand = root => `<section class="ask band" id="contact"><div class="wrap
 
 function page({ path, title, desc, body, lang = 'en', product, sensitive, thanks, noindex, image, ld }) {
   const depth = path.split('/').length - 1, root = '../'.repeat(depth), t = T[lang];
-  const url = `${cfg.siteUrl}/${path === 'index.html' ? '' : path}`;
+  const url = pageUrl(path);
   const names = Object.fromEntries(products.map(p => [p.slug, { name: p.name, price: p.price }]));
   const data = JSON.stringify({ products: names, t, cfg: { phone: cfg.phone, formEndpoint: cfg.formEndpoint, googleAdsConversion: cfg.googleAdsConversion }, page: { root, product, thanks } }).replace(/</g, '\\u003c');
   const hasSlip = body.includes('id="order"');
@@ -184,7 +186,7 @@ function productPage(p, lang) {
   const t = T[lang], root = '../', path = lang === 'hi' ? 'hi/perfect-5.html' : `products/${p.slug}.html`;
   const v = lang === 'hi' ? { ...p, ...perfect5hi } : p;
   page({ path, lang, product: p.slug, sensitive: p.sensitive, title: `${v.name} | ${inr(p.price)}, ${t.cod}`, desc: v.lead, image: p.local ? `${cfg.siteUrl}/${p.img}` : p.img,
-    ld: { '@context': 'https://schema.org', '@type': 'Product', name: v.name, description: v.lead, image: p.local ? `${cfg.siteUrl}/${p.img}` : p.img, offers: { '@type': 'Offer', price: p.price, priceCurrency: 'INR', url: `${cfg.siteUrl}/${path}` } },
+    ld: { '@context': 'https://schema.org', '@type': 'Product', name: v.name, description: v.lead, image: p.local ? `${cfg.siteUrl}/${p.img}` : p.img, offers: { '@type': 'Offer', price: p.price, priceCurrency: 'INR', url: pageUrl(path) } },
     body: `${lang === 'en' ? `<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../products.html">All products</a> / <a href="../index.html#${p.group === 'wellness' ? 'wellness' : 'animals'}">${groupName[p.group]}</a> / <span aria-current="page">${esc(p.name)}</span></nav>` : ''}<section class="hero product"><div class="wrap">
   <div class="shot"><img src="${src(p, root)}" alt="${esc(v.name)}" width="600" height="800" fetchpriority="high"${p.wide ? ' class="wide"' : ''}></div>
   <div class="copy"><h1${v.title.length > 40 ? ' style="font-size:clamp(34px,4vw,50px)"' : ''}>${esc(v.title)}</h1><p>${esc(v.lead)}</p>
