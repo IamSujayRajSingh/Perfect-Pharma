@@ -28,6 +28,7 @@ const icon = {
   chat: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.4A10 10 0 1 0 12 2zM8.300 7.200c.3 0 .6 0 .8.500l.8 1.900c.1.300 0 .500-.1.700l-.7.900c.8 1.500 2 2.600 3.600 3.300l.9-1.100c.2-.300.500-.300.800-.200l1.900.900c.300.200.500.300.400.700-.1 1.200-1 2.100-2.300 2.100-3.600-.2-7.700-4.300-7.900-7.400 0-1.200.8-2.300 1.800-2.300z"/></svg>',
 };
 
+const fill = (s, o) => s.replace('{q}', o.qty).replace('{p}', inr(o.price));
 const gainList = g => `<ul class="gains">${g.map(([n, w]) => `<li><b>${esc(n)}</b> ${esc(w)}</li>`).join('')}</ul>`;
 
 const slip = (t, lang) => `<div class="slip" id="order">
@@ -36,7 +37,7 @@ const slip = (t, lang) => `<div class="slip" id="order">
   <div class="total"><span>${t.total}</span><b>₹0</b></div>
   <p class="fine">${t.plus}</p>
   <form novalidate>
-    <label>${t.pick}<select id="pick"><option value="">${t.pickPh}</option>${products.map(p => `<option value="${p.slug}">${esc(p.name)}, ${inr(p.price)}</option>`).join('')}</select><span class="err" data-err="items" role="alert"></span></label>
+    <label>${t.pick}<select id="pick"><option value="">${t.pickPh}</option>${products.map(p => `<option value="${p.slug}">${esc(p.name)}, ${inr(p.price)}${p.offer ? ` (${fill(t.offer, p.offer)})` : ''}</option>`).join('')}</select><span class="err" data-err="items" role="alert"></span></label>
     <label>${t.name}<input name="name" autocomplete="name" maxlength="80"><span class="err" data-err="name"></span></label>
     <div class="two">
       <label>${t.phone}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"><span class="err" data-err="phone"></span></label>
@@ -77,7 +78,7 @@ const askBand = root => `<section class="ask band" id="contact"><div class="wrap
 function page({ path, title, desc, body, lang = 'en', product, sensitive, thanks, noindex, image, ld }) {
   const depth = path.split('/').length - 1, root = '../'.repeat(depth), t = T[lang];
   const url = pageUrl(path);
-  const names = Object.fromEntries(products.map(p => [p.slug, { name: p.name, price: p.price }]));
+  const names = Object.fromEntries(products.map(p => [p.slug, { name: p.name, price: p.price, offer: p.offer }]));
   const data = JSON.stringify({ products: names, t, cfg: { phone: cfg.phone, formEndpoint: cfg.formEndpoint, googleAdsConversion: cfg.googleAdsConversion }, page: { root, product, thanks } }).replace(/</g, '\\u003c');
   const hasSlip = body.includes('id="order"');
   // Health data: product pages marked sensitive never load ad trackers.
@@ -118,7 +119,7 @@ const urls = [];
 const item = (p, root = '') => `<article class="item">
   <a class="pic" href="${root}products/${p.slug}.html" tabindex="-1" aria-hidden="true"><img src="${src(p, root)}" alt="" width="296" height="296" loading="lazy"${p.wide ? ' class="wide"' : p.tall ? ' class="tall"' : ''}></a>
   <div><h3><a href="${root}products/${p.slug}.html">${esc(p.name)}</a></h3><p class="meta">${esc(p.pack)}</p><p>${esc(p.short)}</p><a class="more" href="${root}products/${p.slug}.html" aria-label="View ${esc(p.name)}">View product</a></div>
-  <div class="buy"><b>${inr(p.price)}</b><button class="btn" type="button" data-add="${p.slug}" aria-label="Add ${esc(p.name)} to order slip">Add to slip</button></div>
+  <div class="buy"><b>${inr(p.price)}</b>${p.offer ? `<span class="offer">${fill(T.en.offer, p.offer)}</span>` : ''}<button class="btn" type="button" data-add="${p.slug}" aria-label="Add ${esc(p.name)} to order slip">Add to slip</button></div>
 </article>`;
 const need = (id, h, d, g) => `<div class="need"${id ? ` id="${id}"` : ''}><div><h3 style="font-size:30px">${h}</h3><p class="sub">${d}</p></div><div class="items">${products.filter(p => p.group === g).map(p => item(p)).join('')}</div></div>`;
 
@@ -128,11 +129,11 @@ const pack = (slug, w, h) => `<img src="assets/banners/${slug}.webp" alt="${esc(
 const banner = (kind, title, text, slug, more, art) => `<aside class="banner ${kind}"><div class="say"><h3>${title}</h3><p>${text}</p>
   <div class="row"><button class="btn dark" type="button" data-add="${slug}">Order for ${rs(slug)}</button><a class="btn line" href="products/${more[0]}.html">${more[1]}</a></div></div><div class="art">${art}</div></aside>`;
 const banners = {
-  ticks: banner('sky', 'Five soaps. ₹124 each. Nothing hidden.', 'Perfect-5 is ₹620 for five 75 g bars. See the ingredients, the animals on the pack and the warnings before you order.', 'perfect-5-soap', ['perfect-5-soap', 'Check it first'],
+  ticks: banner('sky', 'Five soaps. ₹130 each. Nothing hidden.', 'Perfect-5 is ₹650 for five 75 g bars. See the ingredients, the animals on the pack and the warnings before you order.', 'perfect-5-soap', ['perfect-5-soap', 'Check it first'],
     `<img class="photo" src="assets/soap-bar.jpg" alt="One blue Perfect-5 soap" width="478" height="480" loading="lazy">${pack('perfect-5-soap', 700, 446)}`),
   feed: banner('sun', 'Minerals for every day. Energy for the hard days.', `Perfect Min is about ₹240 a kilo in a 5 kg tub. Perfect Advance Gel is ready to give, ${rs('perfect-advance-gel')} a bottle.`, 'perfect-min', ['perfect-advance-gel', 'See the gel'],
     pack('perfect-min', 512, 640) + pack('perfect-advance-gel', 160, 760)),
-  wellness: banner('rose', 'One minute for your hair. No oil to wash out.', `Trukesh is a light daily spray that is not sticky. Curious about shilajit? Try 10 g of resin for ${rs('shilajit-resin')}.`, 'trukesh-hair-spray', ['shilajit-resin', 'See shilajit'],
+  wellness: banner('rose', 'One minute for your hair. No oil to wash out.', `Trukesh is a light daily spray that is not sticky. We also have shudh shilajit resin, 10 g for ${rs('shilajit-resin')}.`, 'trukesh-hair-spray', ['shilajit-resin', 'See shilajit'],
     pack('trukesh-hair-spray', 190, 760) + pack('shilajit-resin', 536, 560)),
 };
 
@@ -149,7 +150,7 @@ page({ path: 'index.html', title: 'Perfect Pharma | Animal care, cash on deliver
 <section class="band worry"><div class="wrap split"><div><h2>The costliest product is the one that does not suit your animal.</h2><p class="sub">You pay for it, it sits on the shelf, and the problem is still there. So we answer the hard questions before you order.</p></div>
   <dl>${[
     ['Will it suit my animal?', 'Each animal product page shows the animals on the label and says when not to buy. If you are unsure, take the page to your vet.'],
-    ['Is it worth the money?', `We do the sums for you. ₹124 for one soap. About ₹14 a day for a cow on Power Booter.`],
+    ['Is it worth the money?', `We do the sums for you. ₹130 for one soap. About ₹14 a day for a cow on Power Booter.`],
     ['Is it genuine?', 'You buy from a shop you can visit, on Ankali Road in Raibag. Check the batch number and expiry on the pack when it arrives.'],
     ['What if I pay and nothing comes?', 'You pay nothing on this website. You hand over cash when the parcel reaches you.'],
   ].map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl></div></section>
@@ -192,7 +193,7 @@ function productPage(p, lang) {
   <div class="copy"><h1${v.title.length > 40 ? ' style="font-size:clamp(34px,4vw,50px)"' : ''}>${esc(v.title)}</h1><p>${esc(v.lead)}</p>
     <div class="price">${inr(p.price)}<small>${esc(v.name)}, ${esc(v.pack)}</small></div>
     ${gainList(v.gains)}
-    <div class="row"><button class="btn" type="button" data-once data-add="${p.slug}">${t.cta}</button><a class="btn line" data-wa href="${esc(wa(`Hello Perfect Pharma, I have a question about ${p.name}.`))}" target="_blank" rel="noopener">${icon.chat}${t.ask}</a>${p.photos ? (lang === 'hi' ? '<a class="btn line" href="../products/perfect-5-soap.html" lang="en">English</a>' : '<a class="btn line" href="../hi/perfect-5.html" lang="hi">हिन्दी</a>') : ''}</div></div>
+    <div class="row"><button class="btn" type="button" data-once data-add="${p.slug}">${t.cta}</button>${p.offer ? `<button class="btn" type="button" data-add="${p.slug}" data-qty="${p.offer.qty}">${fill(t.offerBtn, p.offer)}</button>` : ''}<a class="btn line" data-wa href="${esc(wa(`Hello Perfect Pharma, I have a question about ${p.name}.`))}" target="_blank" rel="noopener">${icon.chat}${t.ask}</a>${p.photos ? (lang === 'hi' ? '<a class="btn line" href="../products/perfect-5-soap.html" lang="en">English</a>' : '<a class="btn line" href="../hi/perfect-5.html" lang="hi">हिन्दी</a>') : ''}</div></div>
   ${slip(t, lang)}
 </div></section>
 <section class="band"><div class="wrap split">

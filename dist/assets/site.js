@@ -68,7 +68,9 @@
   let items = store.get('slip') || {};
   for (const k of Object.keys(items)) if (!products[k]) delete items[k];
   if (page.product && !Object.keys(items).length) items[page.product] = 1;
-  const sum = () => Object.entries(items).reduce((n, [k, q]) => n + products[k].price * q, 0);
+  // Every full set in an offer gets the offer price; extra pieces cost the single price.
+  const cost = (k, q) => { const { price, offer: o } = products[k]; return o ? Math.floor(q / o.qty) * o.price + (q % o.qty) * price : price * q; };
+  const sum = () => Object.entries(items).reduce((n, [k, q]) => n + cost(k, q), 0);
 
   // save=false for the first draw: only looking at a product page must not fill the slip elsewhere.
   function draw(save = true) {
@@ -79,7 +81,7 @@
     const list = $('.lines', slip);
     list.replaceChildren(...Object.entries(items).map(([k, q]) => {
       const li = document.createElement('li'), name = document.createElement('span'), qty = document.createElement('div'), amt = document.createElement('b');
-      name.textContent = products[k].name; qty.className = 'qty'; amt.textContent = inr(products[k].price * q);
+      name.textContent = products[k].name; qty.className = 'qty'; amt.textContent = inr(cost(k, q));
       const step = (d, sign, label) => {
         const b = Object.assign(document.createElement('button'), { type: 'button', textContent: sign });
         b.setAttribute('aria-label', `${label}: ${products[k].name}`); b.dataset.k = k; b.dataset.d = d;
@@ -110,7 +112,8 @@
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-add]'); if (!b) return;
       e.preventDefault();
-      if (!('once' in b.dataset) || !items[b.dataset.add]) items[b.dataset.add] = Math.min(99, (items[b.dataset.add] || 0) + 1);
+      if (b.dataset.qty) items[b.dataset.add] = Math.max(items[b.dataset.add] || 0, Number(b.dataset.qty));
+      else if (!('once' in b.dataset) || !items[b.dataset.add]) items[b.dataset.add] = Math.min(99, (items[b.dataset.add] || 0) + 1);
       show(form, 'items', ''); draw(); slip.scrollIntoView();
     });
     form.addEventListener('submit', e => {
@@ -126,7 +129,7 @@
         show(form, 'address', f.address.length > 9 ? '' : t.eAddr),
       ];
       if (ok.includes(false)) { ($('[aria-invalid=true]', form) || $('#pick')).focus(); return; }
-      const lines = Object.entries(items).map(([k, q]) => `${products[k].name} x ${q} = ${inr(products[k].price * q)}`);
+      const lines = Object.entries(items).map(([k, q]) => `${products[k].name} x ${q} = ${inr(cost(k, q))}`);
       const value = sum();
       deliver(form, { type: 'COD order', ...f, items: lines.join('\n'), total: value },
         ['COD order', ...lines, `Total: ${inr(value)}`, '', `Name: ${f.name}`, `Mobile: ${f.phone}`, `Address: ${f.address}`, `PIN: ${f.pin}`].join('\n'), value);

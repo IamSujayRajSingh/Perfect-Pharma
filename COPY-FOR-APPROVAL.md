@@ -1,6 +1,6 @@
 # Perfect Pharma: website and product page copy
 
-For client approval. 30 December 2026. Everything here is on the local copy of the website; nothing is published yet.
+For client approval. Updated 1 January 2027.
 
 ## The idea
 
@@ -36,14 +36,14 @@ The outcomes are about the purchase, because we can stand behind those. There is
 You pay for it, it sits on the shelf, and the problem is still there. So we answer the hard questions before you order.
 
 - **Will it suit my animal?** Each animal product page shows the animals on the label and says when not to buy. If you are unsure, take the page to your vet.
-- **Is it worth the money?** We do the sums for you. ₹124 for one soap. About ₹14 a day for a cow on Power Booter.
+- **Is it worth the money?** We do the sums for you. ₹130 for one soap. About ₹14 a day for a cow on Power Booter.
 - **Is it genuine?** You buy from a shop you can visit, on Ankali Road in Raibag. Check the batch number and expiry on the pack when it arrives.
 - **What if I pay and nothing comes?** You pay nothing on this website. You hand over cash when the parcel reaches you.
 
 ### Banners
-1. **Five soaps. ₹124 each. Nothing hidden.** Perfect-5 is ₹620 for five 75 g bars. See the ingredients, the animals on the pack and the warnings before you order.
+1. **Five soaps. ₹130 each. Nothing hidden.** Perfect-5 is ₹650 for five 75 g bars. See the ingredients, the animals on the pack and the warnings before you order.
 2. **Minerals for every day. Energy for the hard days.** Perfect Min is about ₹240 a kilo in a 5 kg tub. Perfect Advance Gel is ready to give, ₹369 a bottle.
-3. **One minute for your hair. No oil to wash out.** Trukesh is a light daily spray that is not sticky. Curious about shilajit? Try 10 g of resin for ₹150.
+3. **One minute for your hair. No oil to wash out.** Trukesh is a light daily spray that is not sticky. We also have shudh shilajit resin, 10 g for ₹550.
 
 ### ₹0 now. One call. Cash at your door.
 1. **Send the order slip.** Choose your products and add your address and mobile number. There is no login and no online payment.
@@ -65,17 +65,17 @@ Tell us the products, the quantity and your PIN code. We call you back with stoc
 
 Every page has the same buttons: **Order now, pay at your door**, **Ask before I buy**, and on the slip **Send my order, pay ₹0 now**.
 
-### Perfect-5 Medicated Soap: ₹620
+### Perfect-5 Medicated Soap: ₹650
 *Hot buttons: Safety, Evidence, Value*
 
-**Headline:** Five medicated soaps, ₹124 each. Know what is in them first.
+**Headline:** Five medicated soaps, ₹130 each. Know what is in them first.
 
 **Text:** Spent money on animal products that did not suit? Check this one before you buy. The ingredients, the animals on the pack and the warnings are all on this page, ready to show your vet.
 
-**Numbers:** ₹124 for each soap / 5 soaps in the pack / ₹0 to pay today
+**Numbers:** ₹130 for each soap / 5 soaps in the pack / ₹0 to pay today
 
 **What you get**
-- **You know the real price.** Five 75 g soaps for ₹620. Any delivery charge is told to you before we send it.
+- **You know the real price.** Five 75 g soaps for ₹650. Any delivery charge is told to you before we send it.
 - **You know what is inside.** Permethrin, gamma benzene hexachloride (lindane) and cetrimide, with vitamin E and aloe vera.
 - **You can ask before you spend.** Show this page to your vet. Order only when you know it suits your animal.
 
@@ -96,20 +96,20 @@ Every page has the same buttons: **Order now, pay at your door**, **Ask before I
 
 **Questions before you order**
 - **Which animals is it for?** The pack shows cow, buffalo, horse and dog. Confirm with your vet that it suits your own animal before you order. Never use it on cats.
-- **What will I pay in total?** ₹620 for five soaps, plus any delivery charge. We tell you the full amount on the call, before we send it.
+- **What will I pay in total?** ₹650 for five soaps, plus any delivery charge. We tell you the full amount on the call, before we send it.
 - **Can I use it on an animal in milk?** Not without asking your vet. The active ingredients are strong, and your vet must tell you if it is suitable and what to do about the milk.
 - **Will it get rid of every tick?** No honest seller can promise that. Ticks also live in the shed and bedding. Clean both, and ask your vet for a plan.
 
 **Warning:** For animals only, external use only. Permethrin can kill cats: never use it on a cat or let a cat near a washed animal. Wear gloves and keep it away from eyes, mouth and udder. Ask your vet first for young, pregnant, sick or milking animals.
 
-### Tick-Free Amitraz 12.5%: ₹199
+### Tick-Free Amitraz 12.5%: ₹199, or 3 for ₹550
 *Hot buttons: Value, Safety, Clarity*
 
 **Headline:** A tick dip for ₹199. Mix it with water, then apply.
 
 **Text:** You are not paying for a bottle of water. Tick-Free is a 12.5% amitraz concentrate that you dilute as the label says, to control ticks, mites and lice.
 
-**Numbers:** ₹199 for the tin / 50 ml of concentrate / ₹0 to pay today
+**Numbers:** ₹199 for one tin / ₹550 for three tins / ₹0 to pay today
 
 **What you get**
 - **One small tin, a larger wash.** You add the water at home, so 50 ml makes much more than 50 ml.
@@ -210,14 +210,14 @@ Every page has the same buttons: **Order now, pay at your door**, **Ask before I
 
 **Warning:** Animal feed supplement. Not for human use and not a medicine. Store in a cool, dry place away from sunlight.
 
-### Perfect Advance Gel: ₹369
+### Perfect Advance Gel: ₹369, or 2 for ₹500
 *Hot buttons: Simplicity, Convenience, Safety*
 
 **Headline:** Extra energy, ready in the bottle. Nothing to mix.
 
 **Text:** On demanding days, feed alone may not be enough. Keep one 300 ml bottle at home: a high-energy gel for dairy animals, with calcium, phosphorus, vitamins and trace minerals.
 
-**Numbers:** ₹369 for the bottle / 0 minutes to mix / ₹0 to pay today
+**Numbers:** ₹369 for one bottle / ₹500 for two bottles / ₹0 to pay today
 
 **What you get**
 - **There when you need it.** No powder to weigh and no water to boil. Open it and follow the label.
@@ -282,18 +282,18 @@ Every page has the same buttons: **Order now, pay at your door**, **Ask before I
 
 **Warning:** External use only. Try a little on your arm first and stop if your skin reacts. See a doctor for sudden or patchy hair loss.
 
-### Vedwelliness Shudh Shilajit Resin: ₹150
+### Vedwelliness Shudh Shilajit Resin: ₹550
 *Hot buttons: Value, Evidence, Reassurance*
 
-**Headline:** Try shilajit resin for ₹150, before you buy a bigger jar.
+**Headline:** Shilajit as resin, the traditional form.
 
-**Text:** Curious, but not ready to spend much? This is a 10 g pack in the traditional resin form. See if the taste and routine suit you first.
+**Text:** A 10 g pack of shudh shilajit resin for adults. Read what it is and who should avoid it, then decide. You pay only when it reaches you.
 
-**Numbers:** ₹150 to try it / 10 g of resin / ₹0 to pay today
+**Numbers:** 10 g of resin / 18+ adults only / ₹0 to pay today
 
 **What you get**
-- **A small first step.** Ten grams, so you are not left with a big jar you do not use.
 - **Resin, not a capsule.** The form traditionally used in Ayurveda.
+- **The full price, up front.** 10 g for ₹550. Any delivery charge is told to you before we send it.
 - **No big promises.** We tell you what it is and who should avoid it. You decide.
 
 **Buy it if**
@@ -394,14 +394,14 @@ Every page has the same buttons: **Order now, pay at your door**, **Ask before I
 
 Use this only after the licence, formula, approved animals and permitted claims are confirmed in writing. Replace the parts in square brackets with the approved label wording.
 
-**Headline:** Ticks on your [approved animals]? Five soaps, ₹124 each.
+**Headline:** Ticks on your [approved animals]? Five soaps, ₹130 each.
 
-**Text:** Perfect-5 is a medicated soap for [approved use, in the label's words] on [approved animals]. Five 75 g soaps in a pack for ₹620, paid in cash at your door.
+**Text:** Perfect-5 is a medicated soap for [approved use, in the label's words] on [approved animals]. Five 75 g soaps in a pack for ₹650, paid in cash at your door.
 
 **What you get**
 - **Made for [approved use].** With [approved active ingredients and strengths].
 - **Works up into a lather.** So you can work it into the coat, where ticks hold on.
-- **₹124 a soap.** Five in a pack.
+- **₹130 a soap.** Five in a pack.
 
 The lather photo can come back at the same time.
 
@@ -413,4 +413,5 @@ The lather photo can come back at the same time.
 4. Trade call backs can give stock, price, minimum quantity and delivery.
 5. Power Booter sells at ₹1,400, and the label amounts are correct.
 6. The maker supports these claims: Perfect Min for milk yield, fat, SNF and fertility; Trukesh for a fuller look and less breakage.
-7. Every pack shows a batch number, expiry and the maker's name.
+7. The new prices (Perfect-5 ₹650, Shilajit ₹550) are not above the MRP printed on the packs.
+8. Every pack shows a batch number, expiry and the maker's name.

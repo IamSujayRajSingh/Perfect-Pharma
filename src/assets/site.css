@@ -103,6 +103,8 @@ textarea { resize: vertical; }
 .buy { display: grid; gap: 8px; justify-items: end; }
 .buy b { font-size: 28px; font-stretch: 85%; color: var(--ink); line-height: 1; }
 
+.offer { background: var(--go); color: var(--ink); border-radius: 4px; padding: 2px 8px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+
 .more { display: inline-block; margin-top: 4px; padding-block: 6px; font-weight: 650; color: var(--leaf); text-underline-offset: 4px; }
 .crumbs { padding-block: 12px; font-size: 16px; }
 .crumbs a { display: inline-block; padding-block: 4px; }
